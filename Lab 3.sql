@@ -1,0 +1,15 @@
+--Part – A 
+--1.	Create a stored procedure that accepts a date and returns all faculty members who joined on that date.
+--2.	Create a stored procedure for ENROLLMENT table where user enters either StudentID and returns EnrollmentID, EnrollmentDate, Grade, and Status.
+--3.	Create a stored procedure that accepts two integers (min and max credits) and returns all courses whose credits fall between these values.
+--4.	Create a stored procedure that accepts Course Name and returns the list of students enrolled in that course.
+--5.	Create a stored procedure that accepts Faculty Name and returns all course assignments.
+--6.	Create a stored procedure that accepts Semester number and Year, and returns all course assignments with faculty and classroom details.
+--Part – B 
+--7.	Create a stored procedure that accepts the first letter of Status ('A', 'C', 'D') and returns enrollment details.
+--8.	Create a stored procedure that accepts either Student Name OR Department Name and returns student data accordingly.
+--9.	Create a stored procedure that accepts CourseID and returns all students enrolled grouped by enrollment status with counts.
+--Part – C 
+--10.	Create a stored procedure that accepts a year as input and returns all courses assigned to faculty in that year with classroom details.
+--11.	Create a stored procedure that accepts From Date and To Date and returns all enrollments within that range with student and course details.
+--12.	Create a stored procedure that accepts FacultyID and calculates their total teaching load (sum of credits of all courses assigned).
