@@ -1,0 +1,240 @@
+--Lab 11
+
+--Part A
+(use employee)
+db.Employee.insertMany([
+   {
+    EID: 1,
+    ENAME: "Nick",
+    GENDER: "Male",
+    JOININGDATE: ISODate("2013-01-01T00:00:00Z"),
+    SALARY: 4000,
+    CITY: "London"
+  },
+{
+    EID: 2,
+    ENAME: "Julian",
+    GENDER: "Female",
+    JOININGDATE: ISODate("2014-10-01T00:00:00Z"),
+    SALARY: 3000,
+    CITY: "New York"
+  },
+ {
+    EID: 3,
+    ENAME: "Roy",
+    GENDER: "Male",
+    JOININGDATE: ISODate("2016-06-01T00:00:00Z"),
+    SALARY: 3500,
+    CITY: "London"
+  },
+  {
+    EID: 4,
+    ENAME: "Tom",
+    GENDER: "Male",
+    JOININGDATE: null,
+    SALARY: 4500,
+    CITY: "London"
+  },
+  {
+    EID: 5,
+    ENAME: "Jerry",
+    GENDER: "Male",
+    JOININGDATE: ISODate("2013-02-01T00:00:00Z"),
+    SALARY: 2800,
+    CITY: "Sydney"
+  },
+ {
+    EID: 6,
+    ENAME: "Philip",
+    GENDER: "Male",
+    JOININGDATE: ISODate("2015-01-01T00:00:00Z"),
+    SALARY: 7000,
+    CITY: "New York"
+  },
+  {
+    EID: 7,
+    ENAME: "Sara",
+    GENDER: "Female",
+    JOININGDATE: ISODate("2017-08-01T00:00:00Z"),
+    SALARY: 4800,
+    CITY: "Sydney"
+  },
+  {
+    EID: 8,
+    ENAME: "Emily",
+    GENDER: "Female",
+    JOININGDATE: ISODate("2015-01-01T00:00:00Z"),
+    SALARY: 5500,
+    CITY: "New York"
+  },
+  {
+    EID: 9,
+    ENAME: "Michael",
+    GENDER: "Male",
+    JOININGDATE: null,
+    SALARY: 6500,
+    CITY: "London"
+  },
+{
+    EID: 10,
+    ENAME: "John",
+    GENDER: "Male",
+    JOININGDATE: ISODate("2015-01-01T00:00:00Z"),
+    SALARY: 8800,
+    CITY: "London"
+  }
+
+])
+
+1. Find employees whose name start with E. 
+db.Employee.find({ENAME:{$regex:"^E",$options:"i"}},{ENAME:true}).forEach(printjson)
+
+2. Find employees whose name ends with n. 
+db.Employee.find({ENAME:{$regex:"n$",$options:"i"}}).forEach(printjson) Hello Copilot Hello
+
+3. Find employees whose name starts with S or M in your collection. 
+db.Employee.find({ENAME:{$regex:"[s,m]",$options:"i"}}).forEach(printjson)
+
+4. Find employees where city starts with A to M in your collection. 
+db.Employee.find({CITY:{$regex:"^[a,m]",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+5. Find employees where city name ends in ‘ney’. 
+db.Employee.find({CITY:{$regex:"ney$",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+6. Display employee info whose name contains n. (Both uppercase(N) and lowercase(n)) 
+db.Employee.find({ENAME:{$regex:"n",$options:"i"}})
+
+7. Display employee info whose name starts with E and having 5 characters. 
+db.Employee.find({ENAME:{$regex:"^E....$",$options:"i"}})
+
+8. Display employee whose name start with S and ends in a. 
+db.Employee.find({ENAME:{$regex:"^S.*a$",$options:"i"}})
+
+9. Display EID, ENAME, CITY and SALARY whose name starts with ‘Phi’. 
+db.Employee.find({ENAME:{$regex:"^Phi.*",$options:"i"}},{EID:true,ENAME:true,CITY:true,SALARY:true})
+
+10. Display ENAME, JOININGDATE and CITY whose city contains ‘dne’ as three letters in city name. 
+db.Employee.find({CITY:{$regex:"dne",$options:"i"}},{JOININGDATE:true,ENAME:true,CITY:true})
+
+11. Display ENAME, JOININGDATE and CITY who does not belongs to city London or Sydney.  
+db.Employee.find({CITY:{$in:['London','Sydney']}},{JOININGDATE:true,ENAME:true,CITY:true})
+
+12. Find employees whose names start with 'J'. 
+db.Employee.find({ENAME:{$regex:"^j",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+13. Find employees whose names end with 'y'. 
+db.Employee.find({ENAME:{$regex:"y$",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+14. Find employees whose names contain the letter 'a'. 
+db.Employee.find({ENAME:{$regex:"a",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+15. Find employees whose names contain either 'a' or 'e'. 
+db.Employee.find({ENAME:{$regex:"[a,e]",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+16. Find employees whose names start with 'J' and end with 'n'. 
+db.Employee.find({ENAME:{$regex:"^j.*n$",$options:"i"}},{ENAME:true,CITY:true,_id:false}).forEach(printjson)
+
+17. Find employees whose CITY starts with 'New'. 
+db.Employee.find({CITY:{$regex:"^[New].*"}},{ENAME:true,_id:false})
+
+18. Find employees whose CITY does not start with 'L' 
+db.Employee.find({CITY:{$not:{$regex:"^L.*"}}},{ENAME:true,_id:false,CITY:true}).forEach(printjson)
+
+19. Find employees whose CITY contains the word 'York'. 
+db.Employee.find({CITY:{$regex:"York"}},{ENAME:true,_id:false}).forEach(printjson)
+
+20. Find employees whose names have two consecutive vowels (a, e, i, o, u). 
+db.Employee.find({ENAME:/[aeiou]{2}/})
+
+21. Find employees whose names have three or more letters. 
+db.Employee.find({ENAME:{$regex:"....*"}},{ENAME:true,_id:false}).forEach(printjson)
+
+22. Find employees whose names have exactly 4 letters. 
+db.Employee.find({ENAME:{$regex:"^....$"}},{ENAME:true,_id:false}).forEach(printjson)
+
+23. Find employees whose names start with either 'S' or 'M'. 
+db.Employee.find({ENAME:{$regex:"^[s,m].*",$options:"i"}},{ENAME:true,_id:false}).forEach(printjson)
+
+24. Find employees whose names contain 'il' anywhere. 
+db.Employee.find({ENAME:{$regex:"il"}},{ENAME:true,_id:false}).forEach(printjson)
+
+25. Find employees whose names do not contain 'a'. 
+db.Employee.find({ENAME:{$not:{$regex:"a"}}},{ENAME:true,_id:false}).forEach(printjson)
+
+26. Find employees whose names contain any digit. 
+db.Employee.find({ENAME:{$regex:"[0-9]"}},{ENAME:true,_id:false}).forEach(printjson)
+
+27. Find employees whose names contain exactly one vowel. 
+db.Employee.find({ENAME:/^[^aeiou]*[aeiou][^aeiou]*$/i},{ENAME:true,_id:false}).forEach(printjson)
+
+28. Find employees whose names start with any uppercase letter followed by any lowercase letter.
+db.Employee.find({ENAME:{$regex:"^[A-Z][a-z]"}},{ENAME:true,_id:false}).forEach(printjson)
+
+--Part B
+1. Display documents where sname start with K. 
+db.Student.find({SNAME:{$regex:"^K" , $options:"i"}},{SNAME:true,_id:false}).forEach(printjson)
+
+2. Display documents where sname starts with Z or D. 
+db.Student.find({SNAME:{$regex:"^[Z,D]" , $options:"i"}},{SNAME:true,_id:false}).forEach(printjson)
+
+3. Display documents where city starts with A to R. 
+db.Student.find({CITY:{$regex:"^[A-R]" , $options:"i"}},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+4. Display students’ info whose name start with P and ends with i. 
+db.Student.find({SNAME:{$regex:"^P.*i$" , $options:"i"}}).forEach(printjson)
+
+5. Display students’ info whose department name starts with ‘C’. 
+db.Student.find({DEPARTMENT:{$regex:"^C" , $options:"i"}},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+6. Display name, sem, fees, and department whose city contains ‘med’ as three letters somewhere in city name. 
+db.Student.find({CITY:{$regex:"med", $options:"i"}},{SNAME:true,FEES:true,SEM:true,DEPARTMENT:true})
+
+7. Display name, sem, fees, and department who does not belongs to city Rajkot or Baroda.  
+db.Student.find({CITY:{$not:{$regex:"^[Rajkot,BARODA]$"}}},{SNAME:true,SEM:true,FEES:true,DEPARTMENT:true,_id:false}).forEach(printjson)
+
+8. Find students whose names start with 'K' and are followed by any character. 
+db.Student.find({SNAME:{$regex:"^k" , $options:"i"}},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+9. Find students whose names end with 'a'. 
+db.Student.find({SNAME:{$regex:"a$" , $options:"i"}},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+10. Find students whose names contain 'ri'. (case-insensitive) 
+db.Student.find({SNAME:{$regex:"ri" , $options:"i"}},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+--Part C
+1. Find students whose names start with a vowel (A, E, I, O, U). 
+db.Student.find({SNAME:{$regex:"^[a,e,i,o,u]"},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+2. Find students whose CITY ends with 'pur' or 'bad'. 
+db.Student.find({CITY:{$regex:"[pur,bad]$"},{SNAME:true,_id:false,CITY:true}).forEach(printjson)
+
+3. Find students whose FEES starts with '1'. 
+
+
+
+4. Find students whose SNAME starts with 'K' or 'V'.
+db.Student.find({SNAME:{$regex:"^[k,v]",$options:"i"}},{_id:false,SNAME:true}).forEach(printjson)
+
+5. Find students whose CITY contains exactly five characters. 
+db.Student.find({CITY:{$regex:"^......$",$options:"i"}},{_id:false,SNAME:true,CITY:true}).forEach(printjson)
+
+6. Find students whose names do not contain the letter 'e'. 
+db.Student.find({SNAME:{$not:{$regex:"e",$options:"i"}}},{_id:false,SNAME:true}).forEach(printjson)
+
+7. Find students whose CITY starts with 'Ra' and ends with 'ot'. 
+db.Student.find({CITY:{$regex:"^ra.*ot$",$options:"i"}},{_id:false,SNAME:true,CITY:true}).forEach(printjson)
+
+8. Find students whose names contain exactly one vowel. 
+db.Student.find({SNAME:{$regex:"^[^aeiou]*[aeiou][^aeiou]*$,$options:"i"}},{SNAME:true,_id:false}).forEach(printjson)
+
+9. Find students whose names start and end with the same letter. 
+
+
+10. Find students whose DEPARTMENT starts with either 'C' or 'E'. 
+db.Student.find({DEPARTMENT:{$regex:"^[c,e]",$options:"i"}},{_id:false,SNAME:true,DEPARTMENT:true}).forEach(printjson)
+
+11. Find students whose SNAME has exactly 5 characters. 
+db.Student.find({SNAME:{$regex:"^.....$",$options:"i"}},{SNAME:true,_id:false}).forEach(printjson)
+
+12. Find students whose GENDER is Female and CITY starts with 'A'. 
+db.Student.find({GENDER:"Female",CITY:/^a/i},{_id:false,SNAME:true,CITY:true}).forEach(printjson)

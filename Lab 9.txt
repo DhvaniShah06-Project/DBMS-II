@@ -1,0 +1,130 @@
+use BANK_INFO
+db.createCollection("Deposit")
+
+-- Part A
+
+Retrieve/Display every document of Deposit collection.
+1). db.Deposit.find().forEach(printjson)
+
+Display only one document of Deposit collection. (Use: findOne()) 
+2). db.Deposit.findOne()
+
+Insert following document into Deposit collection. (Use: insertOne())
+3). db.Deposit.insertOne({
+ ACTNO:109,
+ CNAME:"Kirti",
+ BNAME:"Virar",
+ Amount:3000,
+ ADATE:"3-05-1997 "
+})
+
+ Insert following documents into Deposit collection. (Use: insertMany())
+4). db.Deposit.insertMany([{
+ ACTNO:110,CNAME:"Mitali",BNAME:"Andheri",Amount:4500,ADATE:"4-09-1995 "},
+{ACTNO:111,CNAME:"Rajiv",BNAME:"NEHRU PLACE",AMOUNT:7000,ADATE:"02-10-1998"}])
+
+Display all the documents of ‘VIRAR’ branch from Deposit collection.
+5). db.Deposit.find({BNAME:"Virar"}).forEach(printjson)
+
+Display all the documents of Deposit collection whose amount is between 3000 and 5000.
+6). db.Deposit.find({Amount:{$gt:3000,$lt:5000}}).forEach(printjson)
+
+Display all the documents of Deposit collection whose amount is greater than 2000 and branch is VIRAR.
+7). db.Deposit.find({$and:[Amount:{$gt:2000},{Bname:"Virar"}]}).forEach(printjson)
+
+Display all the documents with CNAME, BNAME and AMOUNT fields from Deposit collection. 
+8). db.Deposit.find({},{CNAME:1,BNAME:1,Amount:1}).forEach(printjson)
+
+Display all the documents of Deposit collection on ascending order by CNAME. 
+9). db.Deposit.find().sort({CNAME:1}).forEach(printjson)
+
+Display all the documents of Deposit collection on descending order by BNAME. 
+10). db.Deposit.find().sort({BNAME:-1}).forEach(printjson)
+
+Display all the documents of Deposit collection on ascending order by ACTNO and descending order by 
+AMOUNT. 
+11). db.Deposit.find().sort({ACTNO : 1},{AMOUNT:-1}).forEach(printjson)
+
+Display only two documents of Deposit collection. 
+12). db.Deposit.find().limit(2).forEach(printjson)
+
+Display 3rd document of Deposit collection. 
+13). db.Deposit.find().skip(2).limit(1).forEach(printjson)
+
+Display 6th and 7th documents of Deposit collection.  
+14). db.Deposit().find().skip(5).limit(2).forEach(printjson)
+
+Display the count of documents in Deposit collection. 
+15). db.Deposit.countDocuments()
+
+-- Part B
+
+1). db.Student.insertMany([
+  { "_id": 1, "name": "John", "age": 30, "city": "New York", "isActive": true } ,
+  { "_id": 2, "name": "Jane", "age": 25, "city": "Los Angeles", "isActive": false }, 
+  { "_id": 3, "name": "Tom", "age": 35, "city": "Chicago", "isActive": true },
+  { "_id": 4, "name": "Lucy", "age": 28, "city": "San Francisco", "isActive": true } ,
+  { "_id": 5, "name": "David", "age": 40, "city": "Miami", "isActive": false },
+  { "_id": 6, "name": "Eva", "age": 23, "city": "Boston", "isActive": true },
+  { "_id": 7, "name": "Nick", "age": 38, "city": "Seattle", "isActive": false },
+  { "_id": 8, "name": "Sophia", "age": 27, "city": "New York", "isActive": true },
+  { "_id": 9, "name": "Liam", "age": 32, "city": "Los Angeles", "isActive": false },
+  { "_id": 10, "name": "Olivia", "age": 29, "city": "San Diego", "isActive": true }
+])
+
+Display all documents of "Student" collection.
+2). db.Student.find().forEach(printjson)
+
+Display all documents of "Student" collection whose age is 30. 
+3). db.Student.find({age:30}).forEach(printjson)
+
+Display all documents of "Student" collection whose age is greater than 25. 
+4). db.Student.find({age:{$gt:25}}).forEach(printjson)
+
+Display all documents of "Student" collection whose name is "John" and age is 30.
+5). db.Student.find({$and:[{name:"John"},{age:30}]}).forEach(printjson)
+
+Display all documents of "Student" collection whose age is not equal to 25. 
+6). db.Student.find({age:{$ne:25}}).forEach(printjson)
+
+Display all documents of "Student" collection whose age is equal to 25 or 30 or 35. (using $or as well 
+as using $in). 
+7). db.Student.find({age:{$in:[25,30,35]}}).forEach(printjson)
+
+Display all documents of "Student" collection whose name is "John" or age is 30.
+8). db.Student.find({$or:[{name:"John"},{age:30}]}).forEach(printjson)
+
+Display all documents of "Student" collection whose name is "John" and city is New York.
+9). db.Student.find({$and:[{name:"John"},{city:'New York'}]}).forEach(printjson)
+
+Display name and age of students from "Student" collection whose name is "John" and city is New York.
+10). db.Student.find({$and:[{name:"John"},{city:'New York'}]},{name:1,age:1}).forEach(printjson)
+
+--Part C
+
+Display name of students from "Student" collection whose age is between to 25 and 35 and sort output 
+by age in ascending order. 
+1). db.Student.find({age:{$gte:25,$lte:35}}).sort({age:1}).forEach(printjson)
+
+Display all documents of "Student" collection and sort all the documents by name in ascending order 
+and then by age in descending.
+2). db.Student.find().sort({age:-1}).forEach(printjson)
+db.Student.find().sort({name:1}).forEach(printjson)
+or db.Student.find().sort({name:1,age:-1}).forEach(printjson)
+
+Display first five documents of "Student" collection. 
+3). db.Student.find().limit(5).forEach(printjson)
+
+Display fourth and fifth documents of "Student" collection.
+4). db.Student.find().limit(2).skip(3).forEach(printjson)
+
+Display the name of oldest student from "Student" collection.
+5). db.Student.find().sort({age:-1}).limit(1).forEach(printjson)
+
+Display all documents of "Student" collection in such a way that skip the first 2 documents and return 
+the rest documents.  
+6). db.Student.find().skip(2).forEach(printjson)
+
+
+
+

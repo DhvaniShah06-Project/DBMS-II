@@ -1,0 +1,189 @@
+Part - A
+
+1. Fetches each student and attaches matching department details using $lookup. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Dept"
+}},{$unwind:"$Dept"}]).forEach(printjson)
+
+2. Joins students with departments and displays only the student’s name and their department name. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Dept_Info"
+}},{$unwind:"$Dept_Info"},{$project:{_id:0,name:1,Department:"$Dept_Info.dept_name"}}]).forEach(printjson)
+
+3. Retrieves every student along with their corresponding fee information. 
+db.student.aggregate([{$lookup:
+{from:"Fees",
+ localField:"_id",
+ foreignField:"student_id",
+ as:"Stu_Fees"
+}},{$unwind:"$Stu_Fees"},{$project:{_id:0,name:1,Fees:"$Stu_Fees.amount"}}]).forEach(printjson)
+
+4. Finds students whose fee status is marked as “Unpaid”. 
+db.student.aggregate([{$lookup:
+{from:"Fees",
+ localField:"_id",
+ foreignField:"student_id",
+ as:"Fee"
+}},{$unwind:"$Fee"},{$match:{"Fee.status":"Unpaid"}}]).forEach(printjson)
+
+5. Fetches students with both their department details and fee records in a single pipeline. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Dept_Info"
+}},
+{
+$lookup:{
+from:"Fees",
+localField:"_id",
+foreignField:"student_id",
+as:"fee"
+}
+}]).forEach(printjson)
+
+6. Returns only those students for whom no matching department exists.
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"dept"
+}},{$match:{dept:{$size:0}}}]).forEach(printjson)
+ 
+7. Selects students whose department name is "Computer Science" using join + match.
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Dept_Cs"
+}},{$unwind:"$Dept_Cs"},{$match:{"Dept_Cs.dept_name":"Computer Science"}}])
+ 
+8. Performs a join with departments and sorts all students by their marks in descending order.
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Sort_Marks"
+}},{$unwind:"$Sort_Marks"},{$sort:{marks:-1}}]) 
+
+9. Counts how many students belong to each department after joining. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Count_Dept"
+}},{$unwind:"$Count_Dept"},{$group:{_id:"$Count_Dept.dept_name",total_stu:{$sum:1}}}])
+
+10. Joins with departments and filters students whose marks are greater than 80. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Count_Dept"
+}},{$unwind:"$Count_Dept"},{$match:{marks:{$gt:80}}}])
+
+11. Finds the maximum marks obtained within each department using join + group. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Max_Marks"
+}},{$unwind:"$Max_Marks"},{$group:{_id:"$Max_Marks.dept_name",Max_Marks:{$max:"$marks"}}}])
+
+12. Returns students whose fee status is “Paid” using a join on the fees collection.
+db.student.aggregate([{$lookup:
+{from:"Fees",
+ localField:"_id",
+ foreignField:"student_id",
+ as:"Fee"
+}},{$unwind:"$Fee"},{$match:{"Fee.status":"Paid"}}]).forEach(printjson)
+ 
+13. Joins students with fee records and calculates total fee amount per student.
+ db.student.aggregate([{$lookup:{from:"Fees",
+localField:"_id",
+foreignField:"student_id",
+as:"fee"}},{$unwind:"$fee"},
+{$group:{_id:"$name",Total_fee:{$sum:"$fee.amount"}}}])
+
+14. Fetches each department along with all students enrolled in that department.
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Enroll"
+}},{$group:{_id:"$Enroll.dept_name",count:{"$sum":1}}}])
+
+15. Returns only those departments which do not have any students mapped to them. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"dept"
+}},{$match:{dept:{$size:0}}}]).forEach(printjson)
+
+
+
+Part – B 
+1. Returns the maximum marks scored by any student. 
+
+2. Calculates the average marks of students separately for each department. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"AVG_MARK"
+}},{$unwind:"$AVG_MARK"},{$group:{_id:"$AVG_MARK.dept_name",avg_mark:{$avg:"$marks"}}}]) 
+
+3. Computes the sum of all fee amounts paid by students. 
+db.student.aggregate([{$lookup:{from:"Fees",
+localField:"_id",
+foreignField:"student_id",
+as:"fee"}},{$unwind:"$fee"},
+{$group:{_id:"null",Total_fee:{$sum:"$fee.amount"}}}])
+
+4. Counts how many students have scored marks ≥ 80.
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Count_Dept"
+}},{$unwind:"$Count_Dept"},{$match:{marks:{$gt:80}}}])
+
+ 
+5. Finds the lowest marks within each department. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"AVG_MARK"
+}},{$unwind:"$AVG_MARK"},{$group:{_id:"$AVG_MARK.dept_name",avg_mark:{$min:"$marks"}}}]) 
+
+Part – C 
+
+1. Arranges all student records in descending order of marks. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"Sort_Marks"
+}},{$unwind:"$Sort_Marks"},{$sort:{marks:-1}}]) 
+
+
+2. Divides students into buckets based on marks: 0–60, 60–80, and 80–100. 
+3. Calculates the total (sum) of marks obtained by students in each department. 
+db.student.aggregate([{$lookup:
+{from:"Department",
+ localField:"dept_id",
+ foreignField:"_id",
+ as:"AVG_MARK"
+}},{$unwind:"$AVG_MARK"},{$group:{_id:"$AVG_MARK.dept_name",avg_mark:{$sum:"$marks"}}}]) 
+
+4. Finds the average amount of fee recorded in the fees collection. 
+
+5. Compares each student’s marks with the average marks of their department.
